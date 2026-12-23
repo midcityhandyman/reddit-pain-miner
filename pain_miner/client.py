@@ -36,7 +36,7 @@ class ArchiveClient(Protocol):
 
 def _rows(payload: Any) -> list[dict]:
     if isinstance(payload, dict):
-        payload = payload.get("data", [])
+        payload = payload.get("data")
     if not isinstance(payload, list):
         raise ArchiveError("unexpected payload shape: expected a list under 'data'")
     return [row for row in payload if isinstance(row, dict)]
